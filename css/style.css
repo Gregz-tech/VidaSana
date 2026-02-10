@@ -1,0 +1,517 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --primary: #008080;   /* Teal */
+    --accent: #00ffff;    /* Neon Cyan */
+    --danger: #ff4757;    /* Soft Red */
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-white: #ffffff;
+    --text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================================
+   2. BODY & BACKGROUND
+   ========================================= */
+body {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('/images/bg-medical.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    overflow: hidden;
+    position: relative;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 50, 60, 0.7), rgba(0, 20, 30, 0.9));
+    z-index: 0;
+}
+
+/* =========================================
+   3. MAIN CONTAINER
+   ========================================= */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1200px;
+    text-align: center;
+    padding: 20px 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    color: var(--text-white);
+    text-shadow: var(--text-shadow);
+}
+
+header .logo {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+header .logo i {
+    color: var(--accent);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* =========================================
+   4. LANDING VIEW (The 3 Cards)
+   ========================================= */
+#landing-view {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.entry-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 30px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.entry-card:hover {
+    transform: translateY(-10px);
+    background: var(--glass-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.icon-box {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.entry-card h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.entry-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   5. UTILITIES & FORMS
+   ========================================= */
+.hidden { display: none !important; }
+
+.module-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+}
+
+/* --- FORM CONTAINER --- */
+.glass-card-large {
+    background: rgba(0, 20, 30, 0.85); /* Dark background */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px; /* Forces nice mobile width on desktop */
+    margin: 20px auto;
+    text-align: left;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* --- FIX FOR LOGIN/REGISTER PILL BUTTONS --- */
+
+/* 1. The Container (Spacing only) */
+.auth-toggle-container {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* 2. The Wrapper (The Dark Pill Track) */
+.auth-toggle-wrapper {
+    display: flex;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 50px;      /* Pill shape */
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 3. The Buttons (Default Transparent State) */
+.toggle-btn {
+    flex: 1;                  /* Buttons take equal space */
+    padding: 12px 0;
+    border: none !important;  /* CRITICAL: Removes white border */
+    background: transparent !important; /* CRITICAL: Removes white BG */
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 40px;      /* Inner Pill Shape */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* 4. The Active State (Teal Highlight) */
+.toggle-btn.active {
+    background: var(--primary) !important; /* Teal Color */
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.4);
+}
+
+/* 5. Hover Effect */
+.toggle-btn:hover:not(.active) {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+
+/* --- INPUTS --- */
+.input-group { margin-bottom: 20px; }
+
+.input-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    color: rgba(255,255,255,0.8); 
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%; 
+    padding: 14px; 
+    border-radius: 12px;
+    border: 1px solid var(--glass-border); 
+    background: rgba(255, 255, 255, 0.1); 
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.action-btn {
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 12px; 
+    border: none;
+    background: var(--primary); 
+    color: white; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.action-btn:hover {
+    background: #00aaaa;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.back-btn { 
+    background: none; 
+    border: none; 
+    color: var(--accent); 
+    cursor: pointer; 
+    margin-bottom: 20px; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* --- DASHBOARD MODULES --- */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    background: var(--glass-hover);
+}
+
+
+/* =========================================
+   MODAL POPUP STYLES
+   ========================================= */
+
+/* The Dark Background Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Darker for focus */
+    z-index: 9999; /* Sit on top of everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* The Popup Card Itself */
+.modal-content {
+    background: rgba(0, 20, 30, 0.95);
+    border: 1px solid var(--accent);
+    max-width: 400px;
+    width: 100%;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+}
+
+.modal-header i {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+#modal-bmi-score {
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 10px 0;
+    color: white;
+    text-shadow: 0 0 20px var(--primary);
+}
+
+#modal-bmi-status {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: rgba(255,255,255,0.8);
+}
+
+.advice-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+    border-left: 4px solid var(--accent);
+    text-align: left;
+}
+
+/* =========================================
+   FIX FOR GENOTYPE DROPDOWN VISIBILITY
+   ========================================= */
+
+/* This forces the dropdown list to be dark so white text shows up */
+select option {
+    background-color: #00222b; /* Dark Deep Teal */
+    color: #ffffff;            /* White Text */
+    padding: 10px;
+}
+
+/* For some browsers that ignore the above, we ensure high contrast */
+select:focus > option:checked {
+    background: #008080 !important; /* Teal selection color */
+}
+
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.history-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-info h4 { font-size: 1rem; color: var(--accent); }
+.history-info span { font-size: 0.8rem; opacity: 0.6; }
+.history-result { font-weight: 600; font-size: 0.9rem; }
+
+
+.dashboard-back-btn {
+    font-size: 1.4rem;
+    color: var(--danger); /* Using your neon cyan color */
+    cursor: pointer;
+    padding: 10px; /* Larger click target area */
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05); /* Subtle background */
+    transition: all 0.3s ease;
+}
+
+.dashboard-back-btn:hover {
+    background: var(--accent);
+    color: var(--primary-dark, #00222b); /* Dark text on light hover */
+    transform: translateX(-3px); 
+
+}
+
+/* Animation for the Advice Text */
+.typing-text {
+    font-size: 1.1rem;
+    color: #00ffaa; /* The Green color you asked for */
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(0, 255, 170, 0.4);
+    animation: glowText 2s infinite alternate;
+}
+
+/* Make the text pulse/glow green */
+@keyframes glowText {
+    from {
+        text-shadow: 0 0 5px rgba(0, 255, 170, 0.2);
+        opacity: 0.8;
+    }
+    to {
+        text-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+        opacity: 1;
+    }
+}
+
+.typing-text {
+    color: #00ffaa;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.5s ease;
+    text-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+}
+
+/* Ensure the glass card doesn't jump in size when text changes */
+.welcome-content .glass-card {
+    transition: height 0.3s ease;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ROLE SELECTION STYLING
+   ========================================= */
+
+/* The Container for the 3 Cards */
+.role-cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* On Mobile: Stack them */
+@media (max-width: 768px) {
+    .role-cards-container {
+        flex-direction: column;
+    }
+    .entry-card {
+        width: 100%; /* Full width on phone */
+        margin-bottom: 10px;
+    }
+}
+
+/* On Desktop: Side by Side */
+@media (min-width: 769px) {
+    .entry-card {
+        width: 250px; /* Fixed width for uniform look */
+        min-height: 200px;
+    }
+}
+
+/* Beautiful "Back to Home" Button */
+.bottom-nav-btn {
+    margin-top: 40px; /* Space from cards */
+    background: rgba(0, 0, 0, 0.3); /* Dark glass background */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bottom-nav-btn:hover {
+    background: var(--accent); /* Neon Cyan */
+    color: #000; /* Black text */
+    transform: translateY(-3px); /* Float up effect */
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.bottom-nav-btn i {
+    font-size: 0.9rem;
+}
+

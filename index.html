@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Sana | Campus Health Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsiveness.css">
+    <link rel="stylesheet" href="css/profile.css"> 
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        
+        <header class="animate__animated animate__fadeInDown">
+            <div class="logo"><i class="fas fa-heartbeat"></i> Vida Sana</div>
+            <p>Federal University of Health Sciences, Ila-Orangun</p>
+        </header>
+
+        <section id="welcome-view" class="full-screen-layout animate__animated animate__fadeIn">
+            <div class="welcome-content">
+                <div class="animate__animated animate__pulse animate__infinite">
+                    <i class="fas fa-heartbeat" style="font-size: 4rem; color: #00ffff; text-shadow: 0 0 30px var(--accent);"></i>
+                </div>
+
+                <h1 style="font-size: 2.5rem; margin: 10px 0; font-weight: 700; color: white;">Vida Sana</h1>
+                
+                <p style="opacity: 0.8; font-size: 0.9rem; margin-bottom: 20px; max-width: 80%; margin-left: auto; margin-right: auto;">
+                    A Project by the Department of Information Technology & Health Informatics (ITH)
+                </p>
+
+                <div class="glass-card" style="margin: 30px auto; min-height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid #00ffaa; width: 90%; max-width: 500px; padding: 20px;">
+                    <p id="animated-advice" class="typing-text animate__animated" style="font-size: 1.1rem; margin: 0; line-height: 1.5;">
+                        "Your health is your greatest wealth. Monitor, cherish, and improve it."
+                    </p>
+                </div>
+
+                <button class="action-btn" onclick="showRoleSelection()" style="margin-top: 10px; padding: 12px 35px; font-size: 1.1rem; border-radius: 50px;">
+                    Get Started <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="landing-view" class="full-screen-layout animate__animated animate__fadeInUp hidden">
+            
+            <div class="role-cards-container" style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1000px;">
+                
+                <div class="glass-card entry-card" onclick="selectRole('student')">
+                    <div class="icon-box"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Student</h3>
+                    <p>Login to track your health history</p>
+                </div>
+
+                <div class="glass-card entry-card" onclick="selectRole('staff')">
+                    <div class="icon-box"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>Staff</h3>
+                    <p>Access for academic & non-academic staff</p>
+                </div>
+
+                <div class="glass-card entry-card visitor-card" onclick="selectRole('visitor')">
+                    <div class="icon-box"><i class="fas fa-user-secret"></i></div>
+                    <h3>Visitor</h3>
+                    <p>Quick check. No data saved.</p>
+                </div>
+
+            </div>
+            
+            <button onclick="backToWelcome()" class="bottom-nav-btn">
+                <i class="fas fa-chevron-down" style="transform: rotate(90deg);"></i> Back to Home
+            </button>
+
+        </section>
+
+        <section id="auth-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="goBackToLanding()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2 id="auth-title" style="margin-bottom: 25px;">Student Portal</h2>
+                
+                <div class="auth-toggle-container">
+                    <div class="auth-toggle-wrapper">
+                        <button id="btn-login" class="toggle-btn active" onclick="toggleAuth('login')">Log In</button>
+                        <button id="btn-register" class="toggle-btn" onclick="toggleAuth('register')">Register</button>
+                    </div>
+                </div>
+
+                <form id="login-form" class="auth-form active-form">
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="login-email" placeholder="Input Your Email Address">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-pass" placeholder="••••••••">
+                    </div>
+                    <button type="button" class="action-btn" onclick="performLogin()">Access Dashboard</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; opacity: 0.7;">
+                        Forgot password? <a href="#" style="color: #00ffff;">Reset here</a>
+                    </p>
+                </form>
+
+                <form id="register-form" class="auth-form hidden">
+                    <div class="input-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="reg-name" placeholder="Enter name">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="reg-email" placeholder="example@domain.com">
+                    </div>
+
+                    <div id="student-fields" class="role-specific-fields hidden">
+                        <div class="input-group">
+                            <label><i class="fas fa-id-card"></i> Matric Number</label>
+                            <input type="text" id="reg-matric" placeholder="">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-university"></i> Department</label>
+                            <select id="reg-dept">
+                                <option>Information Technology & Health Informatics</option>
+                                <option>Audiology</option>
+                                <option>Medicine & Surgery</option>
+                                <option>Nursing Science</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="staff-fields" class="role-specific-fields hidden">
+                        <div class="input-group">
+                            <label><i class="fas fa-badge-check"></i> Staff ID Number</label>
+                            <input type="text" id="reg-staff-id" placeholder="FUHSI/STAFF/...">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-briefcase"></i> Office/Department</label>
+                            <input type="text" id="reg-staff-dept" placeholder="e.g. Registry">
+                        </div>
+                    </div>
+
+                    <div id="visitor-fields" class="role-specific-fields hidden">
+                        <div class="input-group">
+                            <label>Are you a Student?</label>
+                            <select id="visitor-is-student" onchange="toggleVisitorWorkFields()">
+                                <option value="no">No, I am working class</option>
+                                <option value="yes">Yes, I am a student</option>
+                            </select>
+                        </div>
+                        <div id="visitor-school-group" class="input-group hidden">
+                            <label><i class="fas fa-school"></i> Name of School/University</label>
+                            <input type="text" id="reg-visitor-school" placeholder="e.g. UNILAG">
+                        </div>
+                        <div id="visitor-work-group" class="input-group">
+                            <label><i class="fas fa-tools"></i> Occupation / Type of Work</label>
+                            <input type="text" id="reg-visitor-work" placeholder="e.g. Software Intern">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="reg-pass" placeholder="••••••••">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-shield-alt"></i> Confirm Password</label>
+                        <input type="password" id="reg-confirm-pass" placeholder="••••••••">
+                    </div>
+
+                    <button type="button" class="action-btn" onclick="performRegister()">Complete Registration</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard-view" class="hidden animate__animated">
+            
+            <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-chevron-left dashboard-back-btn" onclick="goBackToLanding()"></i>
+                    <div style="text-align: left;">
+                        <h3 id="user-greeting" style="margin: 0; line-height: 1.2;">Welcome, User</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.8; margin: 0;">Stay healthy, stay sharp.</p>
+                    </div>
+                </div>
+                
+                <div class="profile-avatar" onclick="openProfile()">
+                    <i class="fas fa-user-circle" style="font-size: 2.2rem; color: #00ffff; cursor: pointer; transition: 0.3s;"></i>
+                </div>
+            </div>
+
+            <div class="grid-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="glass-card" onclick="openModule('bmi')">
+                    <i class="fas fa-weight" style="font-size: 2rem; color: #00ffff; margin-bottom: 10px;"></i>
+                    <h3>BMI</h3>
+                </div>
+                <div class="glass-card" onclick="openModule('genotype')">
+                    <i class="fas fa-dna" style="font-size: 2rem; color: #00ffff; margin-bottom: 10px;"></i>
+                    <h3>Genotype</h3>
+                </div>
+                <div class="glass-card" onclick="openModule('mental')">
+                    <i class="fas fa-brain" style="font-size: 2rem; color: #00ffff; margin-bottom: 10px;"></i>
+                    <h3>Wellness</h3>
+                </div>
+                <div class="glass-card" onclick="openModule('blood')">
+                    <i class="fas fa-tint" style="font-size: 2rem; color: #00ffff; margin-bottom: 10px;"></i>
+                    <h3>Blood Group</h3>
+                </div>
+                <div class="glass-card" onclick="openModule('lifestyle')">
+                    <i class="fas fa-running" style="font-size: 2rem; color: #00ffff; margin-bottom: 10px;"></i>
+                    <h3>Lifestyle</h3>
+                </div>
+                <div class="glass-card" id="history-card" onclick="openModule('history')">
+                    <i class="fas fa-history" style="font-size: 2rem; color: #ff6b81; margin-bottom: 10px;"></i>
+                    <h3>History</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="bmi-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-weight" style="font-size: 3rem; color: #00ffff;"></i>
+                    <h2 style="margin-top: 10px;">BMI Calculator</h2>
+                </div>
+                <div class="input-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="bmi-weight" placeholder="e.g. 70">
+                </div>
+                <div class="input-group">
+                    <label>Height (meters)</label>
+                    <input type="number" id="bmi-height" placeholder="e.g. 1.75" step="0.01">
+                </div>
+                <button type="button" class="action-btn" onclick="runBMICalculation()">Analyze My BMI</button>
+            </div>
+        </section>
+
+        <section id="genotype-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-dna" style="font-size: 3rem; color: #00ffff;"></i>
+                    <h2 style="margin-top: 10px;">Genotype Compatibility</h2>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Check compatibility for marriage & offspring health.</p>
+                </div>
+                <div class="input-group">
+                    <label>Your Genotype</label>
+                    <select id="user-genotype">
+                        <option value="AA">AA</option>
+                        <option value="AS">AS</option>
+                        <option value="AC">AC</option>
+                        <option value="SS">SS</option>
+                        <option value="SC">SC</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Partner's Genotype</label>
+                    <select id="partner-genotype">
+                        <option value="AA">AA</option>
+                        <option value="AS">AS</option>
+                        <option value="AC">AC</option>
+                        <option value="SS">SS</option>
+                        <option value="SC">SC</option>
+                    </select>
+                </div>
+                <button type="button" class="action-btn" onclick="runGenotypeCheck()">Check Compatibility</button>
+            </div>
+        </section>
+
+        <section id="mental-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-brain" style="font-size: 3rem; color: #00ffff;"></i>
+                    <h2 style="margin-top: 10px;">Wellness Check</h2>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Self-monitoring for stress and sleep patterns.</p>
+                </div>
+                <div class="input-group">
+                    <label>Current Stress Level (1-5)</label>
+                    <select id="stress-level">
+                        <option value="1">1 - Very Low</option>
+                        <option value="2">2 - Low</option>
+                        <option value="3">3 - Moderate</option>
+                        <option value="4">4 - High</option>
+                        <option value="5">5 - Very High</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Hours of Sleep (Last 24h)</label>
+                    <input type="number" id="sleep-hours" placeholder="e.g. 6">
+                </div>
+                <button type="button" class="action-btn" onclick="runWellnessCheck()">Analyze Wellness</button>
+            </div>
+        </section>
+
+        <section id="blood-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-tint" style="font-size: 3rem; color: #ff4757;"></i>
+                    <h2 style="margin-top: 10px;">Blood Compatibility</h2>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Check transfusion compatibility between donor and recipient.</p>
+                </div>
+                <div class="input-group">
+                    <label>Recipient Blood Group (Receiver)</label>
+                    <select id="recipient-blood">
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Donor Blood Group (Giver)</label>
+                    <select id="donor-blood">
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <button type="button" class="action-btn" onclick="runBloodCheck()">Check Compatibility</button>
+            </div>
+        </section>
+
+        <section id="lifestyle-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <i class="fas fa-running" style="font-size: 3rem; color: #00ffff;"></i>
+                    <h2 style="margin-top: 10px;">Healthy Habits</h2>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Track your daily routine to improve longevity.</p>
+                </div>
+                <div class="input-group">
+                    <label>Average Sleep (Hours/Night)</label>
+                    <input type="number" id="life-sleep" placeholder="e.g. 7">
+                </div>
+                <div class="input-group">
+                    <label>Weekly Exercise</label>
+                    <select id="life-exercise">
+                        <option value="0">Sedentary (No exercise)</option>
+                        <option value="1">Light (1-2 days/week)</option>
+                        <option value="2">Active (3-4 days/week)</option>
+                        <option value="3">Athlete (5+ days/week)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Daily Water Intake (Liters)</label>
+                    <input type="number" id="life-water" placeholder="e.g. 2.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Meals Per Day</label>
+                    <select id="life-meals">
+                        <option value="1">1 Meal (Skipping)</option>
+                        <option value="2">2 Meals</option>
+                        <option value="3">3 Balanced Meals</option>
+                        <option value="4">4+ (Frequent snacking)</option>
+                    </select>
+                </div>
+                <button type="button" class="action-btn" onclick="runLifestyleCheck()">Analyze Habits</button>
+            </div>
+        </section>
+
+        <section id="history-view" class="module-view hidden">
+            <div class="glass-card-large animate__animated" style="max-width: 600px;">
+                <button class="back-btn" onclick="backToDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <h2><i class="fas fa-history" style="color: #ff6b81;"></i> Medical History</h2>
+                    <p style="opacity: 0.7; font-size: 0.85rem;">Your past checks and results are stored here.</p>
+                </div>
+                <div id="history-list" class="history-container">
+                    <div class="empty-state">No records found. Start your first check!</div>
+                </div>
+            </div>
+        </section>
+
+    </div> <div id="bmi-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>BMI Result</h3>
+            </div>
+            <div class="modal-body">
+                <h1 id="modal-bmi-score">0.0</h1>
+                <p id="modal-bmi-status">Status: --</p>
+                <div id="modal-bmi-advice" class="advice-box"></div>
+            </div>
+            <button class="action-btn" onclick="closeBMIModal()" style="background: #ff4757; margin-top: 20px;">
+                Close Result
+            </button>
+        </div>
+    </div>
+
+    <div id="wellness-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i id="wellness-icon" class="fas fa-spa"></i>
+                <h3>Wellness Feedback</h3>
+            </div>
+            <div class="modal-body">
+                <h2 id="wellness-status-text">BALANCED</h2>
+                <div id="wellness-advice" class="advice-box" style="margin-top: 15px;"></div>
+            </div>
+            <button class="action-btn" onclick="closeWellnessModal()" style="background: #ff4757; margin-top: 20px;">
+                Close Result
+            </button>
+        </div>  
+    </div>
+
+    <div id="lifestyle-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i id="life-icon" class="fas fa-heart"></i>
+                <h3>Habit Score</h3>
+            </div>
+            <div class="modal-body">
+                <h2 id="life-status-text">GOOD</h2>
+                <div id="life-advice" class="advice-box" style="margin-top: 15px;"></div>
+            </div>
+            <button class="action-btn" onclick="closeLifestyleModal()" style="background: #ff4757; margin-top: 20px;">
+                Close Result
+            </button>
+        </div>
+    </div>
+
+    <div id="blood-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i id="blood-icon" class="fas fa-check-circle"></i>
+                <h3>Transfusion Result</h3>
+            </div>
+            <div class="modal-body">
+                <h2 id="blood-match-text">COMPATIBLE</h2>
+                <div id="blood-advice" class="advice-box" style="margin-top: 15px;"></div>
+            </div>
+            <button class="action-btn" onclick="closeBloodModal()" style="background: #ff4757; margin-top: 20px;">
+                Close Result
+            </button>
+        </div>
+    </div>
+
+    <div id="genotype-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i id="geno-icon" class="fas fa-check-circle"></i>
+                <h3>Compatibility Result</h3>
+            </div>
+            <div class="modal-body">
+                <h2 id="geno-match-text">COMPATIBLE</h2>
+                <div id="geno-advice" class="advice-box" style="margin-top: 15px;"></div>
+            </div>
+            <button class="action-btn" onclick="closeGenoModal()" style="background: #ff4757; margin-top: 20px;">
+                Close Result
+            </button>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+        <div class="glass-card modal-content animate__animated animate__zoomIn">
+            <div class="modal-header">
+                <i class="fas fa-user-shield" style="font-size: 2.5rem; color: #00ffff; margin-bottom: 10px;"></i>
+                <h3>My Health Profile</h3>
+            </div>
+            
+            <div class="modal-body profile-details" style="text-align: left; margin-top: 20px;">
+                <div class="info-row">
+                    <label><i class="fas fa-user"></i> Name:</label>
+                    <span id="prof-name">Peter Gregory</span> 
+                </div>
+                <div class="info-row">
+                    <label><i class="fas fa-envelope"></i> Email:</label>
+                    <span id="prof-email">student@fuhsi.edu.ng</span>
+                </div>
+                <div class="info-row">
+                    <label><i class="fas fa-dna"></i> Genotype:</label>
+                    <span id="prof-geno">AA</span>
+                </div>
+                <div class="info-row">
+                    <label><i class="fas fa-tint"></i> Blood Group:</label>
+                    <span id="prof-blood">O+</span>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button class="action-btn" style="margin-top: 0; font-size: 0.9rem;" onclick="alert('Edit mode currently disabled (Backend required)')">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </button>
+                    <button class="action-btn" style="margin-top: 0; font-size: 0.9rem; background: rgba(255,255,255,0.1); border: 1px solid var(--accent);" onclick="alert('Password reset link sent to your email!')">
+                        <i class="fas fa-key"></i> Password
+                    </button>
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="closeProfile()" style="background: #ff4757; margin-top: 20px;">
+                Close Profile
+            </button>
+        </div>
+    </div>
+
+    <div id="visitor-warning-modal" class="modal-overlay hidden animate__animated animate__fadeIn">
+    <div class="glass-card modal-content animate__animated animate__zoomIn" style="max-width: 400px; text-align: center;">
+        
+        <div class="modal-header">
+            <i class="fas fa-user-clock" style="font-size: 3rem; color: #ffcc00; margin-bottom: 15px;"></i>
+            <h3 style=" color: red;">Visitor Access</h3>
+        </div>
+        
+    
+              <div class="modal-body">
+                <p style="opacity: 0.9; line-height: 1.2; color: white">
+                    You are entering as a <b>Visitor</b>. Please note that your health data and history will <b>NOT</b> be saved once you close this session.
+                </p>
+                <p style="font-size: 0.85rem; color: #00ffff; margin-top: 10px;">
+                    To save your records, please register for a visitor account.
+                </p>
+            
+            <button class="action-btn" onclick="registerAsVisitor()" style="margin-bottom: 10px;">
+                <i class="fas fa-save" style="margin-right: 8px;"></i> Login or Register
+            </button>
+            <p style="font-size: 0.75rem; opacity: 0.6; margin-bottom: 15px; color: white;">(Recommended for frequent checks)</p>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;"></div>
+
+            <button class="action-btn" onclick="proceedAsVisitor()" style="background: rgba(255,255,255,0.05); border: 1px solid #00ffaa; margin-bottom: 10px;">
+                Continue as Guest (No Data Saved)
+            </button>
+
+            <button onclick="closeVisitorWarning()" style="background: none; border: none; color: #ff4757; cursor: pointer; margin-top: 10px; font-size: 0.9rem;">
+                Cancel
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/bmi.js"></script>
+    <script src="js/genotype.js"></script>
+    <script src="js/wellness.js"></script>
+    <script src="js/lifestyle.js"></script> 
+    <script src="js/blood-group.js"></script>
+
+</body>
+</html>

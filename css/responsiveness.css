@@ -1,0 +1,64 @@
+/* =========================================
+   MOBILE & TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 900px) {
+    /* Stack cards vertically on Tablets and Phones */
+    #landing-view {
+        flex-direction: column; /* Switches to Vertical Stack */
+        align-items: center;
+        gap: 20px;
+    }
+
+    .entry-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 30px;
+        flex-direction: row; /* Icon on Left, Text on Right */
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .entry-card .icon-box {
+        margin-bottom: 0;
+        margin-right: 20px;
+        font-size: 2.5rem;
+    }
+
+    .entry-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+    }
+
+    .entry-card p {
+        font-size: 0.9rem;
+    }
+
+    header .logo { font-size: 2.2rem; }
+    
+    /* Allow scrolling on mobile */
+    body { 
+        height: auto; 
+        min-height: 100vh;
+        overflow-y: auto; 
+        padding-bottom: 30px;
+    }
+    
+    .container { padding-top: 40px; }
+    
+    /* Ensure Login Form fits on small screens */
+    .glass-card-large {
+        padding: 25px;
+        margin: 10px auto;
+        width: 95%;
+    }
+}
+
+@media (max-width: 400px) {
+    /* Small Phone Tweaks */
+    .entry-card { padding: 20px; }
+    .icon-box { font-size: 2rem; margin-right: 15px; }
+    header .logo { font-size: 1.8rem; }
+    
+    .toggle-btn { font-size: 0.9rem; } /* Smaller text for Auth Buttons */
+}

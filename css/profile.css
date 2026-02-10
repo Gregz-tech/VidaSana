@@ -1,0 +1,31 @@
+/* Profile Avatar Hover Effect */
+.profile-avatar i:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* Profile Details Layout */
+.profile-details .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-details label {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.profile-details label i {
+    width: 20px;
+    margin-right: 8px;
+}
+
+.profile-details span {
+    color: white;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
